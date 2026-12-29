@@ -7,12 +7,14 @@
 | Файл | Сторінка |
 |------|----------|
 | `index.html` | Головна, зображення в `assets/` |
+| `about/index.html` | Про ВРК |
 | `activity/index.html` | Діяльність |
 | `ratings/index.html` | Рейтинги: вибір категорії, рейтингу й року |
 | `membership/index.html` | Членство |
 | `research/index.html` | Дослідження |
 | `rules/index.html` | Правила ринку |
 | `news/index.html` | Шаблон новини, тексти новин у `news/news.js`, новину вибирає якір (`#honey`, `#ucs`…) |
+| `contacts/index.html` | Контакти |
 
 Стилі й скрипти кожної сторінки лежать у її папці, у головної та рейтингів вони всередині HTML.
 
