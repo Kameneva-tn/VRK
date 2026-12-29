@@ -22,12 +22,12 @@
   const MON = 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' ');
   const setDate = (d) => { const [a, b, c] = d.split('.'); return `<time datetime="${c}-${b}-${a}">${+a} ${MON[b - 1]} ${c}</time>`; };
   /* short prepositions do not hang at the end of a line */
-  const nb = (s) => s.replace(/(^|[\s(«])([А-ЯІЇЄҐа-яіїєґ]{1,2}) (?=\S)/g, '$1$2\u00a0').replace(/ –/g, '\u00a0–').replace(/ & /g, '\u00a0&\u00a0').replace(/ &amp; /g, '\u00a0&amp;\u00a0');
+  const nb = (s) => s.replace(/(^|[\s(«])([А-ЯІЇЄҐа-яіїєґ]{1,2}) (?=\S)/g, '$1$2\u00a0').replace(/ \|/g, '\u00a0|').replace(/ –/g, '\u00a0–').replace(/ & /g, '\u00a0&\u00a0').replace(/ &amp; /g, '\u00a0&amp;\u00a0');
 
   const card = (n) => `<li><a class="card" href="#${n.id}"><div class="ph"><img src="${n.img[0]}" alt="" loading="lazy"><img src="${n.img[0]}" alt="" loading="lazy"></div><div><h3>${esc(nb(n.title))}</h3><p>${setDate(n.date)}${n.video ? `<span>${tri}Відео</span>` : ''}</p></div></a></li>`;
 
-  const render = () => {
-    const i = Math.max(0, NEWS.findIndex((n) => '#' + n.id === location.hash)), n = NEWS[i];
+  const showItem = (i) => {
+    const n = NEWS[i];
     const [src, w, h] = n.img;
     const t = $('#title'); t.textContent = nb(n.title);
     t.className = n.title.length < 60 ? 's' : n.title.length > 100 ? 'l' : '';
@@ -43,7 +43,7 @@
     /* long tables open with the first ten rows */
     $$('.tb').forEach((box) => {
       const rows = [...box.querySelectorAll('tbody tr')];
-      if (rows.length <= STEP + 2) return;
+      if (rows.length <= STEP + 2 || !box.querySelector('.r')) return;
       rows.slice(STEP).forEach((r) => r.classList.add('hid'));
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn btn-line all'; b.textContent = `Показати всі ${rows.length}`;
@@ -60,12 +60,42 @@
       setTimeout(() => { c.textContent = 'Копіювати посилання'; }, 2000);
     });
 
-    const m = $('#more'); m.innerHTML = [1, 2, 3].map((k) => card(NEWS[(i + k) % NEWS.length])).join(''); m.scrollLeft = 0;
+    const m = $('#more'); m.innerHTML = NEWS.filter((x) => x !== n && !x.id.startsWith('newsletter')).slice(0, 3).map(card).join(''); m.scrollLeft = 0;
   };
-  render();
-  addEventListener('hashchange', () => {
+  /* the list: the main story on top, then cards by date, twelve at a time */
+  const TOP = NEWS.find((n) => n.main) || NEWS[0], REST = NEWS.filter((n) => n !== TOP), PAGE = 12;
+  let shown = 0, back = 0, view = null, fromLink = false;
+  $('#first').href = '#' + TOP.id;
+  $('#first').innerHTML = `<div class="hero-i wide"><img src="${TOP.img[0]}" width="${TOP.img[1]}" height="${TOP.img[2]}" alt=""></div><div class="first-t"><h2>${esc(nb(TOP.title))}</h2><p>${nb(TOP.lead.replace(/<[^>]+>/g, ''))}</p><div>${setDate(TOP.date)}${ar}</div></div>`;
+  const grow = () => {
+    $('#feed').insertAdjacentHTML('beforeend', REST.slice(shown, shown + PAGE).map(card).join(''));
+    shown = Math.min(shown + PAGE, REST.length);
+    $('#next').hidden = shown >= REST.length;
+  };
+  grow();
+  $('#next').addEventListener('click', () => { const k = shown; grow(); $('#feed').children[k].firstChild.focus({ preventScroll: true }); });
+
+  /* #id opens the story; no hash or #all opens the list; Back returns to the same place in the list */
+  const route = (first) => {
     if (location.hash === '#top') return;
-    render(); scrollTo(0, 0); $('#title').focus({ preventScroll: true });
+    const i = NEWS.findIndex((n) => '#' + n.id === location.hash), next = i < 0 ? 'list' : 'item';
+    $('#list').hidden = i >= 0; $('#item').hidden = $('#others').hidden = i < 0;
+    if (i >= 0) showItem(i);
+    if (!first) {
+      scrollTo(0, next === 'list' && view === 'item' && !fromLink ? back : 0);
+      $(i < 0 ? '#list-t' : '#title').focus({ preventScroll: true });
+    }
+    view = next; fromLink = false;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hash === '#top') return;
+    if (view === 'list') back = scrollY;
+    if (a.hash === location.hash || (a.hash === '#all' && view === 'list')) { e.preventDefault(); scrollTo(0, 0); return; }
+    fromLink = true;
   });
+  history.scrollRestoration = 'manual';
+  route(true);
+  addEventListener('hashchange', () => route(false));
   $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }));
 }
