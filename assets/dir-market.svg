@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="1200" height="900">
+<defs>
+<linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="69.0" y1="236.0" x2="144.0" y2="171.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="144.0" y1="171.0" x2="199.0" y2="211.0"><stop offset="0" stop-color="#D3ECEA"/><stop offset="1" stop-color="#93D4CE"/></linearGradient>
+<linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="199.0" y1="211.0" x2="309.0" y2="91.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="261.0" y1="86.0" x2="331.0" y2="68.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="331.0" y1="68.0" x2="316.0" y2="138.0"><stop offset="0" stop-color="#D3ECEA"/><stop offset="1" stop-color="#93D4CE"/></linearGradient>
+</defs>
+<polygon points="91.7,238.8 144.9,192.7 143.1,149.3 57.9,223.2" fill="url(#g0)" stroke="url(#g0)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="144.9,192.7 201.3,233.7 196.7,188.3 143.1,149.3" fill="url(#g1)" stroke="url(#g1)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="201.3,233.7 311.2,113.8 296.5,79.5 196.7,188.3" fill="url(#g2)" stroke="url(#g2)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="277.8,97.2 311.3,88.6 350.7,47.4 257.3,71.5" fill="url(#g3)" stroke="url(#g3)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="311.3,88.6 304.2,121.7 330.7,141.1 350.7,47.4" fill="url(#g4)" stroke="url(#g4)" stroke-width=".6" stroke-linejoin="round"/>
+</svg>

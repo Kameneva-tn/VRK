@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ВРК · Сторінка рейтингу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{
+  --teal:#35BDB2;--teal-d:#1E8A82;--purple:#8F3A95;
+  --ink:#121212;--night:#141417;--night-2:#1F1F24;--paper:#fff;--fog:#F3F3F4;--line:#E4E4E7;--mute:#6B6B70;--mute-l:#A6A6AE;--dline:#2B2B30;
+  --f-d:"Oswald","Arial Narrow",sans-serif;--f-b:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:clamp(16px,3.34vw,48px);
+  --acc:var(--teal);--acc-ink:var(--ink);--acc-d:var(--teal-d);
+  color-scheme:light;
+}
+body[data-kind=company]{--acc:#B866BE;--acc-ink:#fff;--acc-d:var(--purple)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f-b);overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:max(16px,var(--gut))}
+.ar{width:.95em;height:.95em;flex:none;transition:transform .25s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:999px;font:600 15px/1.2 var(--f-b);text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-s{min-height:40px;padding:9px 18px;font-size:14px}
+.btn-teal{background:var(--teal);color:var(--ink)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff;background:none}
+.btn-line:hover{background:#fff;color:var(--ink)}
+
+/* header (як на головній) */
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:#fff;border-bottom:1px solid var(--dline)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.logo-btn{display:flex;align-items:center;gap:18px;background:none;border:0;padding:6px 0;cursor:pointer;color:#fff}
+.logo-svg{height:56px;width:auto}
+.top .logo-svg .cls-3,.foot .logo-svg .cls-3{fill:#C9C9CE}
+.menu-cue{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--f-b)}
+.burger{display:inline-grid;gap:5px;width:20px}.burger i{display:block;height:2px;background:currentColor;border-radius:2px}
+.menu{position:fixed;inset:0;z-index:100;background:var(--teal);color:var(--ink);display:flex;flex-direction:column;overflow-y:auto;padding-bottom:20px}
+.menu[hidden]{display:none}
+.menu .logo-svg path{fill:var(--ink)}
+.menu-top{display:flex;justify-content:space-between;align-items:center;min-height:84px}
+.menu-list{list-style:none;margin:auto 0;padding:24px 16px;display:flex;flex-direction:column;align-items:center}
+.menu-list a{display:block;font:700 clamp(34px,min(8.6vh,12.4vw),82px)/1.12 var(--f-d);text-transform:uppercase;text-decoration:none;transition:opacity .25s,transform .35s}
+.menu-list:hover a{opacity:.3}.menu-list a:hover{opacity:1;transform:skewX(-6deg) translateX(10px)}
+
+/* смуга 1 — назва й опис */
+.hero{background:var(--night);color:#fff;padding-block:40px 64px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--mute-l);margin:0 0 40px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font:600 13px/1 var(--f-b);padding:8px 14px;border-radius:999px;border:1.5px solid var(--acc);color:var(--acc)}
+.tag i{width:8px;height:8px;border-radius:2px;background:currentColor}
+body[data-kind=company] .tag i{border-radius:50%}
+h1{margin:0;max-width:16ch;font:700 clamp(52px,7.6vw,110px)/1.02 var(--f-d);text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:24px 0 0;max-width:60ch;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#D9D9DE}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px;padding-bottom:56px}
+.stat{border-top:3px solid var(--acc);padding-top:18px}
+.stat b{display:block;font:700 clamp(40px,4.4vw,64px)/1 var(--f-d);color:var(--acc);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;color:rgba(255,255,255,.7);font-size:15px}
+
+/* смуга 2 — фільтр за роками */
+.years{background:#000;color:#fff;border-top:1px solid var(--dline)}
+.years-in{display:flex;align-items:center;gap:8px 32px;min-height:96px;overflow-x:auto;scrollbar-width:none}
+.years-in::-webkit-scrollbar{display:none}
+.years-l{flex:none;font:600 13px/1 var(--f-b);color:var(--mute-l)}
+.yr{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 0 6px;cursor:pointer;font:700 clamp(30px,3.2vw,46px)/1 var(--f-d);color:#5C5C64;transition:color .2s,border-color .2s}
+.yr:hover{color:#fff}
+.yr[aria-pressed=true]{color:#fff;border-color:var(--acc)}
+
+/* смуга 3 — таблиця */
+.res{padding-block:clamp(48px,5vw,80px)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.res-head h2{margin:0;font:700 clamp(40px,5vw,72px)/1.05 var(--f-d);text-transform:uppercase}
+.res-head p{margin:8px 0 0;color:var(--mute)}
+.search{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font:400 16px var(--f-b);width:min(320px,100%)}
+.rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.rh,.row{display:grid;grid-template-columns:var(--cols);align-items:center;gap:8px 24px}
+.rh{padding:0 0 12px;border-bottom:2px solid var(--ink);font:600 13px/1.2 var(--f-b);color:var(--mute)}
+.row{padding:22px 0;border-top:1px solid var(--line);transition:padding .35s,background .35s}
+.rows li:first-child .row{border-top:0}
+.row:hover{padding-left:14px;background:linear-gradient(90deg,var(--fog),transparent 70%)}
+.pl{font:700 clamp(40px,4vw,60px)/1 var(--f-d);color:var(--ink);font-variant-numeric:tabular-nums}
+.rows li:nth-child(-n+3) .pl{color:var(--acc-d)}
+.nm{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 22px}
+.nm>div{display:grid;gap:4px}
+.logo{width:clamp(64px,6vw,88px);aspect-ratio:1;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:var(--lb,#fff);color:var(--lc,var(--ink));transition:border-color .25s,transform .35s}
+.logo img{width:78%;height:78%;object-fit:contain}
+.logo i{font-style:normal;font:700 clamp(22px,2.2vw,30px)/1 var(--f-d);color:var(--lc,var(--ink));letter-spacing:.02em;text-transform:uppercase}
+.row:hover .logo{border-color:var(--acc);transform:scale(1.04)}
+.nm b{font:700 clamp(24px,2.4vw,36px)/1.1 var(--f-d);text-transform:uppercase;transition:color .25s}
+.row:hover .nm b{color:var(--acc-d)}
+.nm span{font-size:14px;color:var(--mute)}
+.n{text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.sc{text-align:right;font:700 clamp(26px,2.4vw,34px)/1 var(--f-d);font-variant-numeric:tabular-nums}
+.ch{font:600 13px/1 var(--f-b);white-space:nowrap}
+.up{color:#1E8A4A}.dn{color:#C0392B}.eq{color:var(--mute)}.nw{color:var(--acc-d)}
+.empty{padding:28px 0;color:var(--mute)}
+.res-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.res-tools .search{width:280px;max-width:100%}
+.btn-pdf{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 15px/1 var(--f-b);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-pdf:hover{background:var(--ink);color:#fff}
+.btn-pdf svg{width:16px;height:16px}
+.method,.p-head,.p-foot{display:none}
+.method h2{margin:0 0 12px;font:700 22px/1.1 var(--f-d);text-transform:uppercase}
+.method p{margin:0 0 8px;font-size:12.5px;line-height:1.5}
+.method ul{margin:0 0 8px;padding-left:18px;font-size:12.5px;line-height:1.5}
+@media print{
+  @page{size:A4;margin:14mm 12mm 16mm}
+  html,body{background:#fff!important;color:#121212}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important}
+  .top,.menu,.years,.more,.foot,.crumbs,.res-tools,.demo,.ch,.chh{display:none!important}
+  .wrap{max-width:none;padding-inline:0}
+  .p-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;margin-bottom:18px;border-bottom:2px solid var(--acc);font:600 11px/1.3 var(--f-b);color:#555}
+  .p-head b{color:#121212}
+  .hero{background:#fff;color:#121212;padding:0 0 6px}
+  .tag{margin-bottom:10px;padding:5px 10px;font-size:10px}
+  h1{max-width:none;font-size:30px}
+  .lead{margin-top:10px;max-width:none;font-size:12.5px;color:#333}
+  .res{padding:14px 0 0}
+  .res-head{margin-bottom:10px}
+  .res-head h2{font-size:24px}
+  .res-head p{font-size:11px}
+  .rh,.row{grid-template-columns:var(--pcols)!important;gap:4px 14px}
+  .rh{font-size:10px;padding-bottom:6px}
+  .row,.row:hover{padding:6px 0;background:none;break-inside:avoid}
+  .pl{font-size:22px}
+  .nm{gap:2px 10px}
+  .logo{width:34px;border-radius:7px}.logo i{font-size:12px}
+  .row:hover .logo{transform:none;border-color:var(--line)}
+  .nm b{font-size:15px}.row:hover .nm b{color:inherit}
+  .nm span{font-size:10px}
+  .n{font-size:11px}
+  .row .hide-s,.rh .hide-s{display:block!important}
+  .row .ch,.rh .chh{display:none!important}
+  main{display:block}
+  .sc{font-size:17px}
+  .method{display:block;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);break-inside:auto}
+  .method h2{break-after:avoid}
+  .p-foot{display:block;margin-top:14px;font-size:10px;color:#666}
+}
+.demo{margin:14px 0 0;font-size:13px;color:var(--mute)}
+
+/* смуга 4 — інше в категорії */
+.more{background:var(--night);color:#fff;padding-block:clamp(48px,5vw,80px)}
+.more h2{margin:0 0 28px;font:700 clamp(36px,4vw,56px)/1.05 var(--f-d);text-transform:uppercase}
+.links{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--dline)}
+.links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--dline);text-decoration:none;transition:padding .35s}
+.links a:hover{padding-left:14px}
+.links b{font:700 clamp(24px,2.6vw,38px)/1.1 var(--f-d);text-transform:uppercase;transition:color .25s}
+.links a:hover b{color:var(--acc)}
+.links span{padding:9px 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;font:600 15px/1 var(--f-b);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.links a:hover span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+
+/* footer */
+.foot{background:var(--night);color:#fff;border-top:1px solid var(--dline)}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:40px;padding-block:64px 40px}
+.foot .logo-svg{height:64px;margin-bottom:18px}
+.foot p{margin:0 0 20px;color:var(--mute-l);font-size:15px;max-width:34ch}
+.foot h3{margin:0 0 14px;font:700 16px/1.2 var(--f-b)}
+.foot dl{margin:0;display:grid;gap:2px}.foot dt{font-size:13px;color:var(--mute-l);margin-top:10px}.foot dt:first-child{margin-top:0}.foot dd{margin:0;font-weight:500}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.foot ul a{text-decoration:none;color:#D9D9DE}.foot ul a:hover{color:var(--teal)}
+.foot-b{display:flex;justify-content:space-between;gap:16px;padding-block:20px 28px;border-top:1px solid var(--dline);font-size:13px;color:var(--mute-l)}
+
+@media (max-width:980px){.foot-in{grid-template-columns:1fr 1fr}.hide-m{display:none}}
+@media (max-width:640px){
+  .logo-svg{height:44px}.top-in,.menu-top{min-height:68px}.top .btn{display:none}
+  .stats{grid-template-columns:1fr;gap:20px;margin-top:40px}
+  .hide-s{display:none}
+  .row{padding:16px 0}
+  .logo{width:52px;border-radius:10px}.logo i{font-size:18px}.nm{gap:4px 14px}
+  .years-in{min-height:76px;gap:8px 22px}
+  .links a{grid-template-columns:1fr}.links span{justify-self:start}
+  .foot-in{grid-template-columns:1fr}.foot-b{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.menu-top{width:100%}.logo-wrap{display:flex;align-items:center;gap:18px}.logo-link{display:block;padding:6px 0;line-height:0;border-radius:6px}.logo-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}.logo-wrap .logo-btn{min-height:44px}@media (max-width:640px){.logo-wrap{gap:12px}}
+</style>
+</head>
+<body data-kind="agency">
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <div class="logo-wrap"><a class="logo-link" href="../index.html" aria-label="ВРК, на головну"><svg class="logo-svg" role="img" aria-label="Всеукраїнська рекламна коаліція" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56.33 54.04"><defs><style>.cls-1{fill:#93d4ce}.cls-2{fill:#35bdb2}.cls-3{fill:#8f3a95}</style></defs><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><path class="cls-1" d="M32.01 54.03H19.18l-6.33-6.33 29.26.01-10.1 6.32zm4.56-23.59l-8.01 2.01L44.24.01l3.97 6.34-11.64 24.09z"/><path class="cls-2" d="M19.18 54.03l-6.33-6.33.01-26.64 6.33-3.23-.01 36.2z"/><path class="cls-1" d="M48.21 6.35l-35.68-.02L14.59 0l29.65.01 3.97 6.34z"/><path class="cls-2" d="M49.26 32.98L12.53 6.33 14.59 0l32.27 23.41 2.4 9.57zm-20.7-.53l-15.7-11.39 6.33-3.23 17.38 12.61-8.01 2.01z"/><path class="cls-2" d="M42.11 47.71l-10.1 6.32 14.85-30.62 2.4 9.57-7.15 14.73z"/><path class="cls-3" d="M1.32 33.76c1 0 1.48.4 1.48 1.12S2.18 36 1.36 36H.94v1.51H.4v-3.75zm-.37 1.8h.35c.4 0 .94-.07.94-.67s-.55-.67-1-.67h-.3zm5.51 1.99H4.31v-3.79h2.1v.47H4.85v1.13h1.44v.46H4.85v1.26h1.61zm4.64-3.79l-1.74 1.79 1.88 2h-.79l-1.71-1.93v1.92H8.2v-3.78h.54v1.74l1.63-1.74zm1.19 3.79v-.47a1 1 0 0 0 .34.05c.55 0 .58-1.19.58-2v-1.37h2.34v3.78H15v-3.3h-1.25v1.09c0 1-.05 2.28-1 2.28a1.26 1.26 0 0 1-.46-.06zm8.5 0h-.61l-.4-1H18l-.39 1H17l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zm7.46 3.31h-.52v-3.32l-1.28 3.32H24l-1.28-3.32v3.32h-.52v-3.79h.89l1.19 3.17 1.17-3.17h.88zm4.78 0h-.54v-1.74h-1.84v1.73h-.54v-3.78h.54v1.58h1.83v-1.58h.54zm5.22 0h-.61l-.4-1h-1.83l-.39 1h-.58l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zM3 40.25L1.22 42l2 2h-.85l-1.8-1.89V44H0v-3.75h.57V42l1.71-1.74zm5.4 1.87A1.73 1.73 0 0 1 6.56 44a1.89 1.89 0 0 1 0-3.78 1.74 1.74 0 0 1 1.84 1.9zm-3.1 0a1.32 1.32 0 0 0 1.26 1.48 1.49 1.49 0 0 0 0-2.94 1.3 1.3 0 0 0-1.27 1.45zM13.92 44h-.64l-.41-1h-1.92l-.41 1h-.61l1.69-3.78h.59zm-2-3.32l-.77 1.92h1.54zM15.46 44v-.46a1.06 1.06 0 0 0 .35.05c.57 0 .6-1.17.6-2v-1.34h2.42V44h-.56v-3.28H17v1.07c0 1-.06 2.24-1.06 2.24a1.36 1.36 0 0 1-.48-.03zm5.47 0h-.57v-3.75h.57zm1.53.07v-3.64H23v3.18h1.83v-3.18h.55v3.18h.51V45h-.52v-.94zM28 44h-.57v-3.75H28zm3.76 0v-1.54h-.45a.61.61 0 0 0-.58.37L30.08 44h-.65l.75-1.33a.82.82 0 0 1 .45-.44 1 1 0 0 1-.87-.93c0-.8.64-1.07 1.39-1.07h1.18V44zm0-3.31h-.6c-.53 0-.81.25-.81.62s.32.66.87.66h.54zM1.56 27.23c.68 0 1.31.21 1.31 1a.9.9 0 0 1-.84.89c.54.06 1 .36 1 .87C3 30.81 2.27 31 1.63 31H.4v-3.77zM1 28.84h.46c.46 0 .88-.1.88-.6 0-.34-.27-.56-.88-.56H1zm0 1.73h.61c.31 0 .84-.09.84-.64 0-.38-.32-.64-1-.64H1zm6.42-2.65a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.48 1.4 1.43 1.43 0 0 0 1.52 1.44 2 2 0 0 0 .82-.17v.51a2.19 2.19 0 0 1-.86.13 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM11.31 31H9.06v-3.75h2.2v.47H9.63v1.13h1.51v.46H9.63v1.26h1.68zm3.55-.77c-.17.32-.4.8-1 .8a1.62 1.62 0 0 1-.4-.05v-.48a.82.82 0 0 0 .29.05.61.61 0 0 0 .55-.42l.05-.11-1.51-2.77h.66l1.15 2.22 1.18-2.22h.62zm6.2-3L19.25 29l2 2h-.85l-1.8-1.92V31H18v-3.77h.57V29l1.7-1.74zm2.62.02c1.08 0 1.54.4 1.54 1.12s-.65 1.15-1.5 1.15h-.43V31h-.57v-3.75zm-.39 1.8h.36c.42 0 1-.06 1-.67s-.57-.67-1-.67h-.29zM30.74 31h-.63l-.41-1h-1.92l-.41 1h-.6l1.68-3.78H29zm-2-3.32L28 29.62h1.54zm3.06-1.23h.53V27h-.53zm.44.85h.56V31h-.56zm.48-.85h.53V27h-.53zM37.37 31h-.56v-1.72H34.9V31h-.56v-3.77h.56v1.58h1.91v-1.58h.56zm4.43-3.08a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.47 1.4A1.43 1.43 0 0 0 41 30.56a2 2 0 0 0 .82-.17v.51a2.18 2.18 0 0 1-.82.1 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM44.66 31h-1.23v-3.77H44v1.46h.7c1 0 1.43.43 1.43 1.14S45.7 31 44.66 31zm-.07-1.85H44v1.37h.58c.55 0 1-.2 1-.7s-.48-.65-.99-.65zm6.1-1.92L48.88 29l2 2H50l-1.8-1.92V31h-.57v-3.77h.57V29l1.7-1.74zM56.33 31h-.63l-.41-1h-1.93L53 31h-.6l1.6-3.75h.59zm-2-3.32l-.76 1.92h1.54z"/></g></g></svg></a><button class="logo-btn" type="button" aria-expanded="false" aria-controls="menu" id="open"><span class="menu-cue"><span class="burger" aria-hidden="true"><i></i><i></i></span>Меню</span></button></div>
+    <a class="btn btn-line btn-s" href="../membership/index.html#join">Вступити до ВРК</a>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="wrap menu-top"><div class="logo-wrap"><a class="logo-link" href="../index.html" aria-label="ВРК, на головну"><svg class="logo-svg" role="img" aria-label="Всеукраїнська рекламна коаліція" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56.33 54.04"><defs><style>.cls-1{fill:#93d4ce}.cls-2{fill:#35bdb2}.cls-3{fill:#8f3a95}</style></defs><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><path class="cls-1" d="M32.01 54.03H19.18l-6.33-6.33 29.26.01-10.1 6.32zm4.56-23.59l-8.01 2.01L44.24.01l3.97 6.34-11.64 24.09z"/><path class="cls-2" d="M19.18 54.03l-6.33-6.33.01-26.64 6.33-3.23-.01 36.2z"/><path class="cls-1" d="M48.21 6.35l-35.68-.02L14.59 0l29.65.01 3.97 6.34z"/><path class="cls-2" d="M49.26 32.98L12.53 6.33 14.59 0l32.27 23.41 2.4 9.57zm-20.7-.53l-15.7-11.39 6.33-3.23 17.38 12.61-8.01 2.01z"/><path class="cls-2" d="M42.11 47.71l-10.1 6.32 14.85-30.62 2.4 9.57-7.15 14.73z"/><path class="cls-3" d="M1.32 33.76c1 0 1.48.4 1.48 1.12S2.18 36 1.36 36H.94v1.51H.4v-3.75zm-.37 1.8h.35c.4 0 .94-.07.94-.67s-.55-.67-1-.67h-.3zm5.51 1.99H4.31v-3.79h2.1v.47H4.85v1.13h1.44v.46H4.85v1.26h1.61zm4.64-3.79l-1.74 1.79 1.88 2h-.79l-1.71-1.93v1.92H8.2v-3.78h.54v1.74l1.63-1.74zm1.19 3.79v-.47a1 1 0 0 0 .34.05c.55 0 .58-1.19.58-2v-1.37h2.34v3.78H15v-3.3h-1.25v1.09c0 1-.05 2.28-1 2.28a1.26 1.26 0 0 1-.46-.06zm8.5 0h-.61l-.4-1H18l-.39 1H17l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zm7.46 3.31h-.52v-3.32l-1.28 3.32H24l-1.28-3.32v3.32h-.52v-3.79h.89l1.19 3.17 1.17-3.17h.88zm4.78 0h-.54v-1.74h-1.84v1.73h-.54v-3.78h.54v1.58h1.83v-1.58h.54zm5.22 0h-.61l-.4-1h-1.83l-.39 1h-.58l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zM3 40.25L1.22 42l2 2h-.85l-1.8-1.89V44H0v-3.75h.57V42l1.71-1.74zm5.4 1.87A1.73 1.73 0 0 1 6.56 44a1.89 1.89 0 0 1 0-3.78 1.74 1.74 0 0 1 1.84 1.9zm-3.1 0a1.32 1.32 0 0 0 1.26 1.48 1.49 1.49 0 0 0 0-2.94 1.3 1.3 0 0 0-1.27 1.45zM13.92 44h-.64l-.41-1h-1.92l-.41 1h-.61l1.69-3.78h.59zm-2-3.32l-.77 1.92h1.54zM15.46 44v-.46a1.06 1.06 0 0 0 .35.05c.57 0 .6-1.17.6-2v-1.34h2.42V44h-.56v-3.28H17v1.07c0 1-.06 2.24-1.06 2.24a1.36 1.36 0 0 1-.48-.03zm5.47 0h-.57v-3.75h.57zm1.53.07v-3.64H23v3.18h1.83v-3.18h.55v3.18h.51V45h-.52v-.94zM28 44h-.57v-3.75H28zm3.76 0v-1.54h-.45a.61.61 0 0 0-.58.37L30.08 44h-.65l.75-1.33a.82.82 0 0 1 .45-.44 1 1 0 0 1-.87-.93c0-.8.64-1.07 1.39-1.07h1.18V44zm0-3.31h-.6c-.53 0-.81.25-.81.62s.32.66.87.66h.54zM1.56 27.23c.68 0 1.31.21 1.31 1a.9.9 0 0 1-.84.89c.54.06 1 .36 1 .87C3 30.81 2.27 31 1.63 31H.4v-3.77zM1 28.84h.46c.46 0 .88-.1.88-.6 0-.34-.27-.56-.88-.56H1zm0 1.73h.61c.31 0 .84-.09.84-.64 0-.38-.32-.64-1-.64H1zm6.42-2.65a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.48 1.4 1.43 1.43 0 0 0 1.52 1.44 2 2 0 0 0 .82-.17v.51a2.19 2.19 0 0 1-.86.13 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM11.31 31H9.06v-3.75h2.2v.47H9.63v1.13h1.51v.46H9.63v1.26h1.68zm3.55-.77c-.17.32-.4.8-1 .8a1.62 1.62 0 0 1-.4-.05v-.48a.82.82 0 0 0 .29.05.61.61 0 0 0 .55-.42l.05-.11-1.51-2.77h.66l1.15 2.22 1.18-2.22h.62zm6.2-3L19.25 29l2 2h-.85l-1.8-1.92V31H18v-3.77h.57V29l1.7-1.74zm2.62.02c1.08 0 1.54.4 1.54 1.12s-.65 1.15-1.5 1.15h-.43V31h-.57v-3.75zm-.39 1.8h.36c.42 0 1-.06 1-.67s-.57-.67-1-.67h-.29zM30.74 31h-.63l-.41-1h-1.92l-.41 1h-.6l1.68-3.78H29zm-2-3.32L28 29.62h1.54zm3.06-1.23h.53V27h-.53zm.44.85h.56V31h-.56zm.48-.85h.53V27h-.53zM37.37 31h-.56v-1.72H34.9V31h-.56v-3.77h.56v1.58h1.91v-1.58h.56zm4.43-3.08a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.47 1.4A1.43 1.43 0 0 0 41 30.56a2 2 0 0 0 .82-.17v.51a2.18 2.18 0 0 1-.82.1 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM44.66 31h-1.23v-3.77H44v1.46h.7c1 0 1.43.43 1.43 1.14S45.7 31 44.66 31zm-.07-1.85H44v1.37h.58c.55 0 1-.2 1-.7s-.48-.65-.99-.65zm6.1-1.92L48.88 29l2 2H50l-1.8-1.92V31h-.57v-3.77h.57V29l1.7-1.74zM56.33 31h-.63l-.41-1h-1.93L53 31h-.6l1.6-3.75h.59zm-2-3.32l-.76 1.92h1.54z"/></g></g></svg></a><button class="logo-btn" type="button" id="close" aria-label="Закрити меню" style="color:var(--ink)"><span class="menu-cue">✕ Закрити</span></button></div></div>
+  <ul class="menu-list"><li><a href="../index.html">Головна</a></li><li><a href="../index.html#about">Про ВРК</a></li><li><a href="../index.html#feed">Новини</a></li><li><a href="../membership/index.html">Членство</a></li><li><a href="../activity/index.html">Діяльність</a></li><li><a href="index.html">Рейтинги</a></li><li><a href="../research/index.html">Дослідження</a></li><li><a href="../rules/index.html">Правила ринку</a></li><li><a href="../index.html#contacts">Контакти</a></li></ul>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="t">
+  <div class="wrap">
+    <div class="p-head" aria-hidden="true"><span><b>Всеукраїнська рекламна коаліція</b> · Рейтинги</span><span>vrk.org.ua</span></div>
+    <nav class="crumbs" aria-label="Навігація"><a href="../index.html">Головна</a><span>/</span><a href="index.html">Рейтинги</a><span>/</span><a href="index.html" id="c-cat"></a></nav>
+    <p class="tag"><i></i><span id="tag"></span></p>
+    <h1 id="t"></h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</section>
+
+<nav class="years" aria-label="Рік рейтингу">
+  <div class="wrap years-in" id="years"><span class="years-l">Рік</span></div>
+</nav>
+
+<section class="res" aria-labelledby="rh">
+  <div class="wrap">
+    <div class="res-head"><div><h2 id="rh"></h2><p id="rsub"></p></div>
+      <div class="res-tools"><input class="search" id="q" type="search" placeholder="Знайти в таблиці" aria-label="Пошук у таблиці">
+      <button class="btn-pdf" id="pdf" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Зберегти PDF</button></div></div>
+    <div class="rh" id="thead" aria-hidden="true"></div>
+    <ol class="rows" id="rows"></ol>
+    <section class="method" aria-labelledby="mth"><h2 id="mth">Методологія</h2><div id="mtext"></div></section>
+    <p class="p-foot" id="pfoot"></p>
+    <p class="demo">Демо-дані: назви, монограми й бали вигадані, щоб показати шаблон. На сайті замість монограм стоять логотипи учасників. Кількість колонок задається окремо для кожного рейтингу.</p>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="mh">
+  <div class="wrap">
+    <h2 id="mh">Ще в категорії</h2>
+    <ul class="links" id="links"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><svg class="logo-svg" role="img" aria-label="Всеукраїнська рекламна коаліція" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56.33 54.04"><defs><style>.cls-1{fill:#93d4ce}.cls-2{fill:#35bdb2}.cls-3{fill:#8f3a95}</style></defs><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><path class="cls-1" d="M32.01 54.03H19.18l-6.33-6.33 29.26.01-10.1 6.32zm4.56-23.59l-8.01 2.01L44.24.01l3.97 6.34-11.64 24.09z"/><path class="cls-2" d="M19.18 54.03l-6.33-6.33.01-26.64 6.33-3.23-.01 36.2z"/><path class="cls-1" d="M48.21 6.35l-35.68-.02L14.59 0l29.65.01 3.97 6.34z"/><path class="cls-2" d="M49.26 32.98L12.53 6.33 14.59 0l32.27 23.41 2.4 9.57zm-20.7-.53l-15.7-11.39 6.33-3.23 17.38 12.61-8.01 2.01z"/><path class="cls-2" d="M42.11 47.71l-10.1 6.32 14.85-30.62 2.4 9.57-7.15 14.73z"/><path class="cls-3" d="M1.32 33.76c1 0 1.48.4 1.48 1.12S2.18 36 1.36 36H.94v1.51H.4v-3.75zm-.37 1.8h.35c.4 0 .94-.07.94-.67s-.55-.67-1-.67h-.3zm5.51 1.99H4.31v-3.79h2.1v.47H4.85v1.13h1.44v.46H4.85v1.26h1.61zm4.64-3.79l-1.74 1.79 1.88 2h-.79l-1.71-1.93v1.92H8.2v-3.78h.54v1.74l1.63-1.74zm1.19 3.79v-.47a1 1 0 0 0 .34.05c.55 0 .58-1.19.58-2v-1.37h2.34v3.78H15v-3.3h-1.25v1.09c0 1-.05 2.28-1 2.28a1.26 1.26 0 0 1-.46-.06zm8.5 0h-.61l-.4-1H18l-.39 1H17l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zm7.46 3.31h-.52v-3.32l-1.28 3.32H24l-1.28-3.32v3.32h-.52v-3.79h.89l1.19 3.17 1.17-3.17h.88zm4.78 0h-.54v-1.74h-1.84v1.73h-.54v-3.78h.54v1.58h1.83v-1.58h.54zm5.22 0h-.61l-.4-1h-1.83l-.39 1h-.58l1.61-3.78h.56zm-1.93-3.31l-.73 1.92h1.47zM3 40.25L1.22 42l2 2h-.85l-1.8-1.89V44H0v-3.75h.57V42l1.71-1.74zm5.4 1.87A1.73 1.73 0 0 1 6.56 44a1.89 1.89 0 0 1 0-3.78 1.74 1.74 0 0 1 1.84 1.9zm-3.1 0a1.32 1.32 0 0 0 1.26 1.48 1.49 1.49 0 0 0 0-2.94 1.3 1.3 0 0 0-1.27 1.45zM13.92 44h-.64l-.41-1h-1.92l-.41 1h-.61l1.69-3.78h.59zm-2-3.32l-.77 1.92h1.54zM15.46 44v-.46a1.06 1.06 0 0 0 .35.05c.57 0 .6-1.17.6-2v-1.34h2.42V44h-.56v-3.28H17v1.07c0 1-.06 2.24-1.06 2.24a1.36 1.36 0 0 1-.48-.03zm5.47 0h-.57v-3.75h.57zm1.53.07v-3.64H23v3.18h1.83v-3.18h.55v3.18h.51V45h-.52v-.94zM28 44h-.57v-3.75H28zm3.76 0v-1.54h-.45a.61.61 0 0 0-.58.37L30.08 44h-.65l.75-1.33a.82.82 0 0 1 .45-.44 1 1 0 0 1-.87-.93c0-.8.64-1.07 1.39-1.07h1.18V44zm0-3.31h-.6c-.53 0-.81.25-.81.62s.32.66.87.66h.54zM1.56 27.23c.68 0 1.31.21 1.31 1a.9.9 0 0 1-.84.89c.54.06 1 .36 1 .87C3 30.81 2.27 31 1.63 31H.4v-3.77zM1 28.84h.46c.46 0 .88-.1.88-.6 0-.34-.27-.56-.88-.56H1zm0 1.73h.61c.31 0 .84-.09.84-.64 0-.38-.32-.64-1-.64H1zm6.42-2.65a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.48 1.4 1.43 1.43 0 0 0 1.52 1.44 2 2 0 0 0 .82-.17v.51a2.19 2.19 0 0 1-.86.13 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM11.31 31H9.06v-3.75h2.2v.47H9.63v1.13h1.51v.46H9.63v1.26h1.68zm3.55-.77c-.17.32-.4.8-1 .8a1.62 1.62 0 0 1-.4-.05v-.48a.82.82 0 0 0 .29.05.61.61 0 0 0 .55-.42l.05-.11-1.51-2.77h.66l1.15 2.22 1.18-2.22h.62zm6.2-3L19.25 29l2 2h-.85l-1.8-1.92V31H18v-3.77h.57V29l1.7-1.74zm2.62.02c1.08 0 1.54.4 1.54 1.12s-.65 1.15-1.5 1.15h-.43V31h-.57v-3.75zm-.39 1.8h.36c.42 0 1-.06 1-.67s-.57-.67-1-.67h-.29zM30.74 31h-.63l-.41-1h-1.92l-.41 1h-.6l1.68-3.78H29zm-2-3.32L28 29.62h1.54zm3.06-1.23h.53V27h-.53zm.44.85h.56V31h-.56zm.48-.85h.53V27h-.53zM37.37 31h-.56v-1.72H34.9V31h-.56v-3.77h.56v1.58h1.91v-1.58h.56zm4.43-3.08a1.43 1.43 0 0 0-.82-.21 1.37 1.37 0 0 0-1.47 1.4A1.43 1.43 0 0 0 41 30.56a2 2 0 0 0 .82-.17v.51a2.18 2.18 0 0 1-.82.1 1.9 1.9 0 1 1 0-3.78 1.66 1.66 0 0 1 .85.17zM44.66 31h-1.23v-3.77H44v1.46h.7c1 0 1.43.43 1.43 1.14S45.7 31 44.66 31zm-.07-1.85H44v1.37h.58c.55 0 1-.2 1-.7s-.48-.65-.99-.65zm6.1-1.92L48.88 29l2 2H50l-1.8-1.92V31h-.57v-3.77h.57V29l1.7-1.74zM56.33 31h-.63l-.41-1h-1.93L53 31h-.6l1.6-3.75h.59zm-2-3.32l-.76 1.92h1.54z"/></g></g></svg><p>Всеукраїнська рекламна коаліція. ВГО «ВРК», 02175, м. Київ, а/с 49</p><a class="btn btn-teal" href="../membership/index.html#join">Вступити до ВРК</a></div>
+    <div><h3>Контакти за темою</h3><dl><dt>Загальні питання</dt><dd>project@vrk.org.ua</dd><dt>Новини й PR членів</dt><dd>pr@vrk.org.ua</dd><dt>Телефон</dt><dd>+38 (044) 490-90-30</dd></dl></div>
+    <div><h3>Розділи</h3><ul><li><a href="../index.html">Головна</a></li><li><a href="../activity/index.html">Діяльність</a></li><li><a href="index.html">Рейтинги</a></li><li><a href="../research/index.html">Дослідження</a></li><li><a href="../rules/index.html">Правила ринку</a></li></ul></div>
+  </div>
+  <div class="wrap foot-b"><span>© ВРК, 2001–2026</span><a href="#top" style="text-decoration:none">Нагору ↑</a></div>
+</footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const arrow = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+/* Приклади: один рейтинг агенцій і один рейтинг компаній (#company). На сайті сюди підставляються дані конкретного рейтингу. */
+const PAGES = {
+  agency: {
+    kind: 'Рейтинг агенцій', cat: 'Рейтинги креативності',
+    title: 'Національний рейтинг креативності та майстерності',
+    lead: 'Бали комунікаційних агенцій за нагороди на чотирьох українських фестивалях креативу: КМФР, ADC*UA Awards, Ukrainian Design: The Very Best Of і IAB MIXX Awards Ukraine.',
+    method: [
+      'Національний рейтинг креативності та майстерності розраховується за результатами виключно українських фестивалів: ADC*UA Awards, Kyiv International Advertising Festival (КМФР), Ukrainian Design: The Very Best Of та MIXX Awards Ukraine.',
+      'Рейтингові бали отримують тільки учасники, зазначені у конкурсній заявці, тобто виключно ті, хто подав свою конкурсну роботу. Іншим агентствам і учасникам творчих команд бали не зараховуються. Залікові бали не дублюються і не діляться.',
+      'Всі нагороди розраховуються за єдиною системою присвоєння балів без множення на коефіцієнти фестивалів.',
+      ['Shortlist – 2', 'Bronze – 4', 'Silver – 6', 'Gold – 8', 'Best of contest – 10', 'Grand Prix – 15'],
+      'У випадку отримання агентством спеціальних нагород до розрахунку рейтингу йде тільки спеціальна нагорода від журі = 1 бал. Спонсорські нагороди та глядацькі симпатії додаткових балів агентству не приносять.',
+      'Якщо роботи з однієї рекламної серії отримують декілька нагород в одному конкурсі (категорії), до рейтингу йде лише кращий результат, тобто призові бали не сумуються.',
+    ],
+    who: 'Агенція', years: [2025, 2024, 2023, 2022, 2021, 2020, 2019], base: 420, sub: 'grp',
+    cols: [['Нагород', 'aw'], ['Шортлистів', 'sl']], src: '4 фестивалі',
+    pool: ['Північ Комунікації', 'Kyiv Brand Lab', 'Студія Обрій', 'Mriya Creative', 'Синій Кит', 'Dnipro Ideas', 'Агенція Вітрило', 'Brave Hearts', 'Lviv Story Co.', 'Кінематика', 'Ось так', 'Half Moon', 'Нова Хвиля', 'Bold Move', 'Карпати Креатив', 'Зерно'],
+    subs: ['Незалежна', 'Група A', 'Група B', 'Мережа C'],
+    others: ['Участь у міжнародних креативних фестивалях', 'Креативність медіаагенцій'],
+  },
+  company: {
+    kind: 'Рейтинг компаній', cat: 'Рейтинги ефективності',
+    title: 'The Most Effective Marketer',
+    lead: 'Рекламодавці з найбільшою кількістю балів Effie Awards Ukraine за рік: хто з компаній найпослідовніше будує ефективний маркетинг.',
+    method: [
+      'Рейтинг ефективності ВРК проводиться в кінці кожного року за результатами щорічної премії Effie Awards Ukraine та повністю відповідає міжнародним правилам рейтингів ефективності The Effie Index.',
+      'До рейтингу потрапляють компанії, проєкти яких стали фіналістами або переможцями Effie Awards Ukraine. За результатами премії бали підраховуються не тільки агентствам, а й рекламодавцям та брендам. Так визначаються найефективніший рекламодавець року The Most Effective Marketer та найефективніший бренд року The Most Effective Brand.',
+      'Інформація про проєкти-фіналістів і переможців також передається Effie Worldwide для підрахунку глобального рейтингу ефективності The Effie Index.',
+    ],
+    who: 'Рекламодавець', years: [2025, 2024, 2023, 2022], base: 240, sub: 'grp',
+    cols: [['Нагород Effie', 'aw'], ['Брендів', 'sl']], src: 'Effie Awards Ukraine',
+    pool: ['Ранок Фудз', 'Молочна Долина', 'Банк Гривня+', 'Опора Страхування', 'Добрий Дім', 'Маркет 24', 'Зв’язок Мобайл', 'Хвиля Телеком', 'Аптека Поруч', 'Віта Фарм', 'Кава Світ', 'Пошта Швидко', 'Енергія Дому', 'Квітка Косметик'],
+    subs: ['FMCG', 'Банки і фінанси', 'Ритейл', 'Телеком', 'Фарма'],
+    others: ['The Most Effective Brand', 'Ефективність комунікаційних агенцій', 'Ефективність медіаагенцій'],
+  },
+};
+const kind = location.hash === '#company' ? 'company' : 'agency';
+const P = PAGES[kind];
+document.body.dataset.kind = kind;
+
+const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const rng = (seed) => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function build(year) {
+  const R = rng(hash(P.title + year));
+  let v = P.base;
+  return P.pool.map((nm) => ({ nm, k: R() })).sort((a, b) => a.k - b.k).slice(0, 12).map((x, i) => {
+    v = Math.round(v * (0.78 + R() * 0.18));
+    const aw = Math.max(1, Math.round((v / P.base) * 14 + R() * 3));
+    return { nm: x.nm, grp: P.subs[Math.floor(R() * P.subs.length)], aw, sl: aw + Math.round(R() * 8), sc: v, pl: i + 1 };
+  });
+}
+
+/* шапка */
+$('#c-cat').textContent = P.cat;
+$('#tag').textContent = P.kind;
+$('#t').textContent = P.title;
+$('#lead').textContent = P.lead;
+$('#links').innerHTML = [...P.others.map((o) => [o, 'Відкрити рейтинг']), ['Методологія рейтингів', 'Читати'], ['Архів рейтингів', 'Завантажити']]
+  .map(([t, b]) => `<li><a href="index.html"><b>${esc(t)}</b><span>${esc(b)} ${arrow}</span></a></li>`).join('');
+
+/* роки */
+let year = P.years[0], rows = [];
+$('#years').insertAdjacentHTML('beforeend', P.years.map((y) => `<button class="yr" type="button" data-y="${y}" aria-pressed="${y === year}">${y}</button>`).join(''));
+$('#years').addEventListener('click', (e) => {
+  const b = e.target.closest('.yr'); if (!b) return;
+  year = +b.dataset.y;
+  document.querySelectorAll('.yr').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  render();
+});
+
+/* таблиця: колонки задаються для кожного рейтингу */
+const colsCss = `minmax(56px,90px) minmax(56px,72px) minmax(0,1fr) ${P.cols.map(() => 'minmax(80px,120px)').join(' ')} minmax(90px,130px)`;
+const colsCssS = 'minmax(36px,44px) minmax(0,1fr) minmax(56px,80px)';
+const setCols = () => { const s = matchMedia('(max-width:640px)').matches; document.documentElement.style.setProperty('--cols', s ? colsCssS : colsCss); };
+setCols(); matchMedia('(max-width:640px)').addEventListener('change', setCols);
+document.documentElement.style.setProperty('--pcols', `44px minmax(0,1fr) ${P.cols.map(() => '70px').join(' ')} 70px`);
+$('#thead').innerHTML = `<span>Місце</span><span class="hide-s chh">Зміна</span><span>${esc(P.who)}</span>${P.cols.map((c) => `<span class="n hide-s">${esc(c[0])}</span>`).join('')}<span class="n">Бали</span>`;
+
+function render() {
+  rows = build(year);
+  const prev = P.years.includes(year - 1) ? build(year - 1) : null;
+  rows.forEach((x) => { const p = prev && prev.find((y) => y.nm === x.nm); x.ch = !prev ? null : p ? p.pl - x.pl : 'new'; });
+  $('#rh').textContent = `Результати ${year}`;
+  $('#rsub').textContent = `${rows.length} учасників · оновлено в лютому ${Math.min(year + 1, 2026)}`;
+  if ($('#stats')) $('#stats').innerHTML = [[rows.length, 'учасників у рейтингу ' + year], [rows.reduce((s, x) => s + x.aw, 0), P.kind === 'Рейтинг агенцій' ? 'нагород враховано' : 'нагород Effie враховано'], [P.years.length, 'років в архіві рейтингу']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+  draw();
+}
+/* логотип учасника: на сайті тут <img> з логотипом, у демо — монограма */
+const LOOKS = [['#fff', '#121212', '700'], ['#121212', '#fff', '700'], ['#F3F3F4', '#121212', '600'], ['#fff', '#1E8A82', '700'], ['#E8F6F5', '#121212', '700'], ['#fff', '#8F3A95', '600']];
+const logo = (nm, src) => { if (src) return `<span class="logo"><img src="${esc(src)}" alt="" loading="lazy"></span>`;
+  const w = nm.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean); const m = (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2));
+  const [b, c, f] = LOOKS[hash(nm) % LOOKS.length];
+  return `<span class="logo" style="--lb:${b};--lc:${c};--lf:${f}" aria-hidden="true"><i>${esc(m)}</i></span>`; };
+function draw() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = q ? rows.filter((x) => x.nm.toLowerCase().includes(q)) : rows;
+  const ch = (c) => c === null ? '<span class="eq">—</span>' : c === 'new' ? '<span class="nw">нов.</span>' : c > 0 ? `<span class="up">▲ ${c}</span>` : c < 0 ? `<span class="dn">▼ ${-c}</span>` : '<span class="eq">=</span>';
+  $('#rows').innerHTML = list.length ? list.map((x) => `<li><div class="row"><span class="pl">${x.pl}</span><span class="ch hide-s">${ch(x.ch)}</span><span class="nm">${logo(x.nm)}<div><b>${esc(x.nm)}</b><span>${esc(x.grp)}</span></div></span>${P.cols.map((c) => `<span class="n hide-s">${x[c[1]]}</span>`).join('')}<span class="sc">${x.sc.toLocaleString('uk-UA')}</span></div></li>`).join('')
+    : `<li class="empty">Нічого не знайдено за «${esc(q)}».</li>`;
+}
+$('#q').addEventListener('input', draw);
+
+/* методологія: на екрані прихована, у PDF стоїть під таблицею */
+$('#mtext').innerHTML = P.method.map((m) => Array.isArray(m) ? `<ul>${m.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>` : `<p>${esc(m)}</p>`).join('');
+
+/* PDF: друк сторінки через діалог браузера, у ньому обирається «Зберегти як PDF» */
+$('#pdf').addEventListener('click', () => {
+  const t = document.title, q = $('#q').value;
+  document.title = `ВРК — ${P.title} ${year}`;
+  if (q) { $('#q').value = ''; draw(); }
+  $('#pfoot').textContent = `Джерело: Всеукраїнська рекламна коаліція, vrk.org.ua · Завантажено ${new Date().toLocaleDateString('uk-UA')}`;
+  addEventListener('afterprint', () => { document.title = t; if (q) { $('#q').value = q; draw(); } }, { once: true });
+  print();
+});
+render();
+
+/* меню */
+const menu = $('#menu'), open = $('#open');
+open.addEventListener('click', () => { menu.hidden = false; open.setAttribute('aria-expanded', 'true'); $('.menu-list a').focus(); });
+const close = () => { menu.hidden = true; open.setAttribute('aria-expanded', 'false'); open.focus(); };
+$('#close').addEventListener('click', close);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) close(); });
+addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
+</html>

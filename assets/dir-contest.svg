@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="1200" height="900">
+<defs>
+<linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="62.0" y1="250.0" x2="62.0" y2="184.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="62.0" y1="184.0" x2="142.0" y2="184.0"><stop offset="0" stop-color="#D3ECEA"/><stop offset="1" stop-color="#93D4CE"/></linearGradient>
+<linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="142.0" y1="184.0" x2="142.0" y2="96.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="142.0" y1="96.0" x2="258.0" y2="96.0"><stop offset="0" stop-color="#D3ECEA"/><stop offset="1" stop-color="#93D4CE"/></linearGradient>
+<linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="258.0" y1="96.0" x2="258.0" y2="144.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+<linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="258.0" y1="144.0" x2="338.0" y2="144.0"><stop offset="0" stop-color="#D3ECEA"/><stop offset="1" stop-color="#93D4CE"/></linearGradient>
+<linearGradient id="g6" gradientUnits="userSpaceOnUse" x1="338.0" y1="144.0" x2="338.0" y2="250.0"><stop offset="0" stop-color="#6AD3CA"/><stop offset="1" stop-color="#35BDB2"/></linearGradient>
+</defs>
+<polygon points="79.0,234.7 79.0,201.0 45.0,167.0 45.0,250.0" fill="url(#g0)" stroke="url(#g0)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="79.0,201.0 159.0,201.0 125.0,167.0 45.0,167.0" fill="url(#g1)" stroke="url(#g1)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="159.0,201.0 159.0,113.0 125.0,79.0 125.0,167.0" fill="url(#g2)" stroke="url(#g2)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="159.0,113.0 241.0,113.0 275.0,79.0 125.0,79.0" fill="url(#g3)" stroke="url(#g3)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="241.0,113.0 241.0,161.0 275.0,127.0 275.0,79.0" fill="url(#g4)" stroke="url(#g4)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="241.0,161.0 321.0,161.0 355.0,127.0 275.0,127.0" fill="url(#g5)" stroke="url(#g5)" stroke-width=".6" stroke-linejoin="round"/>
+<polygon points="321.0,161.0 321.0,234.7 355.0,250.0 355.0,127.0" fill="url(#g6)" stroke="url(#g6)" stroke-width=".6" stroke-linejoin="round"/>
+</svg>
