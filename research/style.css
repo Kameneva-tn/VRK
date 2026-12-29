@@ -301,4 +301,12 @@ html{scroll-padding-top:84px}
   .arc a{padding:4px 6px;font-size:14px;line-height:1.25;white-space:normal}
   .arc li:has(.lg-y){grid-template-columns:132px minmax(0,1fr)}.arc h3.lg-y{font-size:25px}
 }
+@media screen and (max-width:640px){
+  /* rows of cards are swiped sideways */
+  .docs{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--gut))!important;padding-inline:var(--gut)!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .docs::-webkit-scrollbar{display:none}
+  .docs li{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  .docs{gap:0;border-left:0}.docs li{margin-left:-1px}.docs li:first-child{margin-left:0}.docs a{border-width:1px;margin-top:0}
+}
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */

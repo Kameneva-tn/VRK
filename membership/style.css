@@ -266,4 +266,18 @@ dialog::backdrop{background:rgba(20,20,23,.6)}
   .dlg .co a,.ap p a{padding-block:10px}.cards .co a{padding-block:9px}
   .ap .btn-s{min-height:44px}
 }
+@media screen and (max-width:640px){
+  /* rows of cards are swiped sideways */
+  .five{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--gut))!important;padding-inline:var(--gut)!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .five::-webkit-scrollbar{display:none}
+  .five li{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  .duo{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--gut))!important;padding-inline:var(--gut)!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .duo::-webkit-scrollbar{display:none}
+  .plan,.ask{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  /* one row: both plans, then the questions; .plans keeps its box because #join points at it */
+  .plans{flex:none;grid-template:1fr auto/repeat(2,min(78vw,320px));gap:12px}
+  .ask{order:1;margin-bottom:33px}
+  .fee-n{position:sticky;left:var(--gut);justify-self:start;margin:0;line-height:21px}
+}
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */

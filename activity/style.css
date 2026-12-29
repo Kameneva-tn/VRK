@@ -127,8 +127,7 @@ button{font:inherit;color:inherit}
 .t-n li,.t-n a{color:#fff}
 .t-n a,.t-n li:not(:has(a)){display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 0}
 .t-n a{position:relative;z-index:2;margin-top:-1px;text-decoration:none;transition:color .2s}
-.t-n a .ar{width:.8em;height:.8em}
-.t-n a:hover{color:var(--teal)}.t-n a:hover .ar{transform:translateX(3px)}
+.t-n a:hover{color:var(--teal)}
 /* one tile open: it takes the full width in its place, the other four stand two by two */
 .tiles.has-open .tile{grid-column:span 3}
 .tiles.has-open .tile.open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);scroll-margin-top:100px}
@@ -254,4 +253,13 @@ button{font:inherit;color:inherit}
   .foot-b a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media screen and (max-width:640px){.c-nav{flex:none}.c-m{min-width:0;flex:1}}
+@media screen and (max-width:640px){
+  /* rows of cards are swiped sideways */
+  .tiles{display:flex;align-items:stretch;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--gut))!important;padding-inline:var(--gut)!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  .tiles.has-open{align-items:flex-start}.tiles.has-open .tile.open{flex-basis:calc(100vw - 2*var(--gut))}
+  .tile>img{height:150px}
+}
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */

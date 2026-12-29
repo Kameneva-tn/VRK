@@ -156,9 +156,6 @@ html{scroll-padding-top:84px}
 .soc a:hover .ar{transform:translateX(4px)}
 .soc a:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
 
-.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}
-.foot-brand .logo-svg{display:block}
-.foot-in>div:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 
 @media (max-width:860px){
   .topics ul{grid-template-columns:minmax(0,1fr)}
@@ -177,7 +174,6 @@ html{scroll-padding-top:84px}
   .hero img{order:-1;height:150px;object-position:left center}
   .tel{font-size:clamp(28px,9.4vw,42px)}
   .post-in{gap:18px 16px}
-  .foot-in{grid-template-columns:minmax(0,1fr)}
 }
 /* ---------- mobile ---------- */
 .foot dd a,.menu-foot .mail{text-decoration:none}
@@ -200,4 +196,5 @@ html{scroll-padding-top:84px}
   .foot-b{flex-direction:row;align-items:center;padding-block:8px 16px;font-size:14px}
   .foot-b a{display:inline-flex;align-items:center;min-height:44px}
 }
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */

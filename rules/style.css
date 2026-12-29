@@ -196,4 +196,13 @@ html{scroll-padding-top:84px}
   .foot-b{flex-direction:row;align-items:center;padding-block:8px 16px;font-size:14px}
   .foot-b a{display:inline-flex;align-items:center;min-height:44px}
 }
+@media screen and (max-width:640px){
+  /* rows of cards are swiped sideways */
+  .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);grid-template:auto auto repeat(3,auto)/none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--gut))!important;padding-inline:var(--gut)!important;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(78vw,320px);min-width:0;scroll-snap-align:start}
+  .tiles .tile:nth-child(n){grid-row:span 5;grid-column:auto;grid-template-rows:subgrid}
+  .tiles{row-gap:0}.tile>img{height:150px}
+}
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */

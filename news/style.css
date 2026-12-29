@@ -251,4 +251,5 @@ html{scroll-padding-top:84px}
   .foot-b a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media screen and (max-width:640px){.crumbs{gap:0 10px;margin-block:-12px 6px}.crumbs a,.crumbs span{display:inline-flex;align-items:center;min-height:44px}}
+@media screen and (max-width:350px){.foot dl{gap:0 10px}.foot dd a{font-size:14px}}
 /* ---------- /mobile ---------- */
