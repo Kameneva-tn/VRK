@@ -9,7 +9,6 @@
 | `index.html` | Головна, зображення в `assets/` |
 | `activity/index.html` | Діяльність |
 | `ratings/index.html` | Рейтинги: вибір категорії, рейтингу й року |
-| `ratings/rating.html` | Шаблон окремої сторінки рейтингу, дані в ньому демонстраційні |
 | `membership/index.html` | Членство |
 | `research/index.html` | Дослідження |
 | `rules/index.html` | Правила ринку |
