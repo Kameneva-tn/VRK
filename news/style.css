@@ -229,3 +229,26 @@ html{scroll-padding-top:84px}
   .tb td:nth-child(2){font-size:18px}.tb td:first-child,.tb td:last-child{font-size:19px}
 }
 .hero h1:focus{outline:0}
+/* ---------- mobile ---------- */
+.foot dd a,.menu-foot .mail{text-decoration:none}
+@media (hover:none){.menu-list:hover a{opacity:1}.menu-list a:hover{transform:none}}
+@media screen and (max-width:640px){
+  html:has(.menu:not([hidden])){overflow:hidden}
+  .menu{overscroll-behavior:contain}
+  .top .btn-s{display:inline-flex;min-height:44px;padding-inline:14px}
+  .menu-list{padding-block:12px}.menu-list a{padding-block:2px}
+  .menu-foot{gap:0 24px}.menu-foot a,.lang{display:inline-flex;align-items:center;min-height:44px}
+  .foot-in{gap:32px;padding-block:52px 28px}
+  .foot-brand p{max-width:none}
+  .foot h3{margin-bottom:6px}
+  .foot dl{grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:center}
+  .foot dt,.foot dt:first-child{margin:0;font-size:14px}
+  .foot dd a{display:flex;align-items:center;min-height:44px}
+  .foot ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .foot ul a{display:flex;align-items:center;min-height:44px;line-height:1.25}
+  .foot ul li:last-child:nth-child(odd){grid-column:1/-1}
+  .foot-b{flex-direction:row;align-items:center;padding-block:8px 16px;font-size:14px}
+  .foot-b a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media screen and (max-width:640px){.crumbs{gap:0 10px;margin-block:-12px 6px}.crumbs a,.crumbs span{display:inline-flex;align-items:center;min-height:44px}}
+/* ---------- /mobile ---------- */

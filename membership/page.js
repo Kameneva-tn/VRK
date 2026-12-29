@@ -20,6 +20,8 @@
     const el = $(a.getAttribute('href'));
     if (!el) return;
     e.preventDefault();
+    // the header is sticky, so scrollIntoView does nothing for it
+    if (el.id === 'top') { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }));
 
